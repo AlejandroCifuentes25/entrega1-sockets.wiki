@@ -217,4 +217,10 @@ Transición 1: Si llega la respuesta RESP, se procesa la información, se actual
 Transición 2: Si llega un mensaje ERR, se muestra el mensaje de fallo al usuario y regresa a CONECTADO_IDLE.
 
 Transición 3: Si el servidor se desconecta abruptamente, se notifica el fallo de red y pasa a DESCONECTADO.
+
+## Análisis preliminar sobre el uso de TCP y UDP:
+
+Para este sistema se evaluó el uso de UDP para el envío periódico de CPU y RAM, ya que la pérdida ocasional de una métrica no es grave al actualizarse constantemente. Sin embargo, UDP no garantiza la entrega de eventos críticos como las alarmas por saturación ni los registros de nuevos nodos, lo que obligaría a programar retransmisiones y confirmaciones manuales en la capa de aplicación, complicando innecesariamente el desarrollo.
+
+Por lo tanto, se seleccionó TCP como el protocolo de transporte adecuado para todas las entidades. TCP garantiza entrega confiable, orden en las consultas de historiales y permite que el servidor detecte desconexiones de nodos de forma directa cuando el socket se cierra. De esta manera se asegura la integridad de las alertas críticas y se simplifica la arquitectura del servidor central utilizando un único mecanismo de comunicación.
  
