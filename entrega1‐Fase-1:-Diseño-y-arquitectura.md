@@ -91,3 +91,20 @@ las entidades participantes en la arquitectura son:
 **Receptor:** Nodo o Cliente.
 
 **Propósito:** Notificar que ocurrió una excepción, como un identificador de nodo inexistente, formato de mensaje mal formado o comando no soportado.
+
+**Sintaxis preliminar:**
+
+Estructura General del Protocolo
+
+El protocolo opera sobre texto ASCII. Cada mensaje consta de un encabezado y un cuerpo separados por el delimitador tubería (|), y finaliza obligatoriamente con el carácter de nueva línea (\n), el cual sirve como delimitador de trama para el socket:
+
+```text
+  COMANDO|ORIGEN|PARAMETRO_1|PARAMETRO_2|...|PARAMETRO_N\n
+  ```
+
+**COMANDO:** Cadena en mayúsculas que identifica la primitiva del servicio.
+
+**ORIGEN:** Identificador de la entidad emisora (ej. NODE_1, CLIENT_ADMIN).
+
+**PARAMETROS:** Datos dependientes del tipo de comando.
+
