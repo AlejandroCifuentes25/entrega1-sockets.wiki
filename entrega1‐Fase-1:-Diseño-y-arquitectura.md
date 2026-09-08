@@ -60,7 +60,7 @@ las entidades participantes en la arquitectura son:
 
 **Mensaje de Consulta de Estado Instantáneo (QUERY_STATUS):**
 
-**Emisor: **Cliente de Administración.
+**Emisor:** Cliente de Administración.
 
 **Receptor:** Servidor Central.
 
